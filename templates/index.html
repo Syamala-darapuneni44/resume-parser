@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Parser</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="max-w-5xl w-full bg-white shadow-2xl rounded-2xl p-8">
+    <h1 class="text-3xl font-bold text-center text-indigo-700 mb-6">📄 Resume Parser</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="flex flex-col items-center space-y-4 mb-8">
+      <input type="file" name="resume" accept=".pdf,.docx,.txt" required
+             class="block w-full text-sm text-slate-700 file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0 file:text-sm file:font-semibold
+                    file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200">
+      <button type="submit"
+              class="px-6 py-2 rounded-full bg-indigo-600 text-white font-semibold shadow-md hover:bg-indigo-700">
+        Upload & Parse
+      </button>
+    </form>
+
+    {% if extracted_data %}
+    <div class="grid gap-6">
+
+      <div class="bg-indigo-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-indigo-700 mb-2">Basic Information</h2>
+        <p><b>Name:</b> {{ extracted_data.get("Name") }}</p>
+        <p><b>Email:</b> {{ extracted_data.get("Email") }}</p>
+        <p><b>Phone:</b> {{ extracted_data.get("Phone") }}</p>
+      </div>
+
+      {% if extracted_data.Education %}
+      <div class="bg-pink-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-pink-700 mb-2">Education</h2>
+        <ul class="list-disc ml-6">
+          {% for edu in extracted_data.get("Education", []) %}
+          <li>{{ edu }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if extracted_data.Projects %}
+      <div class="bg-green-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-green-700 mb-2">Projects</h2>
+        <ul class="list-disc ml-6">
+          {% for proj in extracted_data.get("Projects", []) %}
+          <li>{{ proj }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if extracted_data.Skills %}
+      <div class="bg-yellow-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-yellow-700 mb-2">Skills</h2>
+        <div class="flex flex-wrap gap-2">
+          {% for skill in extracted_data.get("Skills", []) %}
+          <span class="px-3 py-1 bg-yellow-200 text-yellow-900 rounded-full">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if extracted_data.Achievements %}
+      <div class="bg-purple-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-purple-700 mb-2">Achievements</h2>
+        <ul class="list-disc ml-6">
+          {% for ach in extracted_data.get("Achievements", []) %}
+          <li>{{ ach }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if extracted_data.Certifications %}
+      <div class="bg-blue-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-blue-700 mb-2">Certifications</h2>
+        <ul class="list-disc ml-6">
+          {% for cert in extracted_data.get("Certifications", []) %}
+          <li>{{ cert }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if extracted_data.Experience %}
+      <div class="bg-gray-50 p-4 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-gray-700 mb-2">Experience</h2>
+        <ul class="list-disc ml-6">
+          {% for exp in extracted_data.get("Experience", []) %}
+          <li>{{ exp }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
